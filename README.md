@@ -1,28 +1,25 @@
 # Chat Tracker
 
-A Roblox script for logging, searching and filtering in-game chat.
+Log, search and filter Roblox chat, with a proper query language.
 
-## Usage
-
-Simply run the following:
+<!-- Add a screenshot or GIF of the window here, e.g.:
+![Chat Tracker](screenshot.png) -->
 
 ```lua
 loadstring(game:HttpGet("https://raw.githubusercontent.com/v-oidd/chat-tracker/main/chat-tracker.lua"))()
 ```
 
-Running it again replaces the existing window rather than opening a second one.
-
-## Controls
-
-- **Shift + B**: Show/hide the window
-- **?**: Search syntax and examples (click an example to try it)
-- **–**: Collapse the window to its title bar
-- **×**: Close and remove the GUI
-- Drag the title bar to move the window, and the bottom-right corner to resize it
-- Click a message to show only that sender; click again to clear the filter
-- Scroll to the top of the log to load older messages
+Press **Shift + B** to show or hide the window. Running the script again replaces the existing window.
 
 ## Search
+
+Type a query and the log filters as you go:
+
+```
+%euro AND NOT dog
+```
+
+shows every message from players on the "Europeans" team that doesn't contain "dog".
 
 | Syntax | Matches |
 | --- | --- |
@@ -31,21 +28,22 @@ Running it again replaces the existing window rather than opening a second one.
 | `*word` | A whole word only |
 | `?name` | Sender's username or display name starts with `name` |
 | `%team` | Sender's team name contains `team` |
-| `#whisper` | Messages sent in a channel (`#general`, `#team`, `#whisper`) |
+| `#whisper` | Messages in a channel: `#general`, `#team` or `#whisper` |
 | `~50` | Sender was within 50 studs of you |
 | `john~50` | Sender was within 50 studs of `john` |
-| `a AND b`, `a OR b`, `NOT a`, `( )` | Combine terms (operators must be UPPERCASE) |
 
-Terms with no operator between them are joined with `OR`. Searches are case-insensitive, and distances use where players stood when the message was sent.
+Combine terms with `AND`, `OR`, `NOT` and brackets, e.g. `(?john OR ?jane) AND #team`. Operators must be UPPERCASE; everything else is case-insensitive. Terms with no operator between them are joined with `OR`. Distances use where players stood when the message was sent.
+
+The **?** button in the window has the full syntax, with examples you can click to try.
 
 ## Features
 
-- Real-time logging, with team and whisper messages tagged
-- Search history of up to 50,000 messages, without freezing the game
-- **Highlight** mode: show every message and highlight matches instead of hiding the rest
-- Names coloured by team (toggle with **Colors**)
-- **Copy** every matching message to the clipboard
-- Draggable, resizable and collapsible window
+- **Highlight** mode shows every message and highlights the matches instead of hiding the rest
+- Click a message to show only that sender; click again to clear
+- Keeps up to 50,000 searchable messages without lagging the game; scroll to the top to load older ones
+- Team-coloured names, and tags on team and whisper messages
+- **Copy** puts every matching message on the clipboard
+- Drag the title bar to move, drag the corner to resize, **–** to collapse, **×** to close
 
 ## Configuration
 
